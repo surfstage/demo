@@ -18,3 +18,4 @@ slug.MakeMax("A very long title", 10) // "a-very"
 ```sh
 go test ./...
 ```
+Made by Surfstage
