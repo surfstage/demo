@@ -20,13 +20,20 @@ func Make(title string) string {
 		title = s
 	}
 	var b strings.Builder
+	dash := false // a separator was seen since the last letter or digit
 	for _, r := range strings.ToLower(title) {
 		switch {
 		case unicode.IsLetter(r) || unicode.IsDigit(r):
+			// One dash between words, however many separators were between them,
+			// and none before the first word.
+			if dash && b.Len() > 0 {
+				b.WriteByte('-')
+			}
+			dash = false
 			b.WriteRune(r)
 		case r == ' ' || r == '-' || r == '_':
-			b.WriteRune('-')
+			dash = true
 		}
 	}
-	return strings.Trim(b.String(), "-")
+	return b.String()
 }
