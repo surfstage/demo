@@ -9,6 +9,12 @@ func TestMake(t *testing.T) {
 		"snake_case_title":      "snake-case-title",
 		"  Trim me  ":           "trim-me",
 		"Café crème":            "cafe-creme",
+		"Hello  World":          "hello-world",
+		"Release - notes":       "release-notes",
+		"one -- two __ three":   "one-two-three",
+		"Rock & roll":           "rock-roll",
+		"--- Dashes ---":        "dashes",
+		"!!!":                   "",
 	}
 	for in, want := range cases {
 		if got := Make(in); got != want {
