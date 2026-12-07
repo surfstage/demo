@@ -16,6 +16,9 @@ var plain = transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.N
 // Make returns the slug for a title: lower case letters and digits, with a dash
 // between words. Punctuation is dropped, and accented letters lose their accents.
 func Make(title string) string {
+	// Invalid UTF-8 would be dropped anyway, but left in, it stops plain from
+	// taking the accent off the letter after it.
+	title = strings.ToValidUTF8(title, "")
 	if s, _, err := transform.String(plain, title); err == nil {
 		title = s
 	}
