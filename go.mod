@@ -4,7 +4,7 @@ go 1.22
 
 require (
 	github.com/fatih/color v1.15.0
-	github.com/google/uuid v1.3.0
+	github.com/google/uuid v1.6.0
 	github.com/spf13/cobra v1.7.0
 	golang.org/x/text v0.3.0
 )
